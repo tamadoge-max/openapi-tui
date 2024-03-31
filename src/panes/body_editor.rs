@@ -55,15 +55,14 @@ impl<'a> Pane for BodyEditor<'a> {
   fn init(&mut self, state: &State) -> Result<()> {
     self.input.set_cursor_line_style(Style::default());
     self.input.set_line_number_style(Style::default().dim());
-    if let Some(request_body) = self
+    self.content_types = self
       .operation_item
       .operation
       .request_body
       .as_ref()
       .and_then(|request_body| request_body.resolve(&state.openapi_spec).ok())
-    {
-      self.content_types = request_body.content.keys().cloned().collect();
-    }
+      .map(|request| request.content.keys().cloned().collect::<Vec<_>>())
+      .unwrap_or_default();
     Ok(())
   }
 
