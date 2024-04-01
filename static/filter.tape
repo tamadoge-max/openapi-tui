@@ -13,7 +13,7 @@ Hide
     Set WindowBarSize 40
 
     Set Theme "Catppuccin Mocha"
-    Type "cargo run -- --openapi-path examples/stripe/spec.yml"
+    Type "cargo run -- -i examples/stripe/spec.yml"
     Enter
     Sleep 10s
     Set TypingSpeed 400ms
